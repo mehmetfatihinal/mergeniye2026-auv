@@ -1,20 +1,20 @@
 # mergeniye2026-auv
 
-MERGENİYE otonom su altı aracı (AUV) için STM32F103C / ALACAKART tabanlı C++ gömülü yazılımı. Derinlik (MS5837 basınç sensörü) ve yönelim kontrolü için PID algoritması çalıştırır, motorları sürer ve seri port üzerinden 10 Hz telemetri akışı sağlar.
+C++ embedded firmware for the MERGENIYE autonomous underwater vehicle (AUV) targeting STM32F103C / ALACAKART. Runs PID loops for depth (MS5837 pressure sensor) and heading control, drives the thrusters, and streams telemetry over serial at 10 Hz.
 
-## Dosyalar
+## Files
 
-- `MERGENIYE.ino` — Ana döngü, zamanlayıcılar ve sensör/komut koordinasyonu
-- `setupAyarla.ino` — Donanım ve başlangıç ayarları
-- `derinlikAyarla.ino` — Basınç sensörü üzerinden derinlik ölçümü
-- `pidAyarla.ino`, `pidGuncelle.ino` — PID parametreleri ve kontrol hesabı
-- `motorAyarla.ino` — İtki motoru (PWM) sürüş fonksiyonları
-- `komutIsleme.ino` — Gelen seri komutların ayrıştırılması
-- `ekrandaGoster.ino` — 10 Hz arayüz telemetrisi çıktısı
-- `ALACAKART_Lib.zip` — Gerekli kütüphane paketi
-- `MERGENIYE.ino.generic_stm32f103c.bin` — Derlenmiş ikili (firmware) dosyası
+- `MERGENIYE.ino` — Main loop, timers, and sensor/command coordination
+- `setupAyarla.ino` — Hardware initialization and startup configuration
+- `derinlikAyarla.ino` — Depth measurement via pressure sensor
+- `pidAyarla.ino`, `pidGuncelle.ino` — PID tuning parameters and control loop calculations
+- `motorAyarla.ino` — Thruster PWM drive functions
+- `komutIsleme.ino` — Incoming serial command parser
+- `ekrandaGoster.ino` — 10 Hz UI telemetry output
+- `ALACAKART_Lib.zip` — Required library bundle
+- `MERGENIYE.ino.generic_stm32f103c.bin` — Pre-compiled firmware binary
 
-## Kurulum
+## Setup
 
-1. `ALACAKART_Lib.zip` arşivini Arduino IDE kütüphane klasörüne ekle.
-2. `MERGENIYE.ino` dosyasını açıp STM32F103C kartını seçerek derle ve yükle.
+1. Extract and add `ALACAKART_Lib.zip` to your Arduino IDE libraries folder.
+2. Open `MERGENIYE.ino`, select the STM32F103C board, then compile and flash.
